@@ -176,11 +176,15 @@ struct IconSelectView: View {
                 try generator.generateAppIconSet(at: appiconsetURL, platform: platform)
                 status = "✅ Generated \(platform.displayName) icon set: \(appiconsetURL.path)"
             case .both:
-                let macURL = outputFolderURL.appendingPathComponent("AppIcon-macOS.appiconset", isDirectory: true)
-                let iosURL = outputFolderURL.appendingPathComponent("AppIcon-iOS.appiconset", isDirectory: true)
+                let macURL = outputFolderURL
+                    .appendingPathComponent("macOS", isDirectory: true)
+                    .appendingPathComponent("AppIcon.appiconset", isDirectory: true)
+                let iosURL = outputFolderURL
+                    .appendingPathComponent("iOS", isDirectory: true)
+                    .appendingPathComponent("AppIcon.appiconset", isDirectory: true)
                 try generator.generateAppIconSet(at: macURL, platform: .macOS)
                 try generator.generateAppIconSet(at: iosURL, platform: .iOS)
-                status = "✅ Generated both icon sets: \(macURL.lastPathComponent), \(iosURL.lastPathComponent)"
+                status = "✅ Generated both icon sets: macOS/AppIcon.appiconset, iOS/AppIcon.appiconset"
             }
         } catch {
             status = "❌ \(error.localizedDescription)"
