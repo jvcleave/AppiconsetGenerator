@@ -1,6 +1,6 @@
 # AppIconset Generator
 
-A macOS SwiftUI utility that generates Xcode-ready `AppIcon.appiconset` folders from a single source image.
+A macOS command-line utility and SwiftUI app that generate Xcode-ready `AppIcon.appiconset` folders from a single source image.
 
 ## What It Does
 
@@ -12,6 +12,36 @@ A macOS SwiftUI utility that generates Xcode-ready `AppIcon.appiconset` folders 
   - `Both` (separate macOS and iOS outputs)
 
 ## How To Use
+
+### Command Line
+
+Build and place the executable somewhere on your `PATH`:
+
+```sh
+swift build -c release
+mkdir -p "$HOME/.local/bin"
+install -m 755 .build/release/store-assets "$HOME/.local/bin/store-assets"
+```
+
+If `$HOME/.local/bin` is not already on your `PATH`, add `export PATH="$HOME/.local/bin:$PATH"` to your shell configuration.
+
+Then run it from the directory where you want the output folder:
+
+```sh
+store-assets icon.png
+```
+
+The command always creates both platform icon sets in `./OUTPUT`:
+
+```text
+OUTPUT/
+├── macOS/AppIcon.appiconset
+└── iOS/AppIcon.appiconset
+```
+
+Relative image paths are resolved from the current directory. Running the command again replaces the generated `AppIcon.appiconset` folders while leaving other files in `OUTPUT` untouched.
+
+### macOS App
 
 1. Open and run the app target in Xcode (`StoreAssetsBundleGenerator`).
 2. Choose a target platform:
@@ -50,4 +80,3 @@ For iOS apps, use the iOS-generated icon set (includes `iphone`, `ipad`, and `io
 
 - Use a high-resolution square source image (1024x1024 or larger).
 - If icon updates do not appear immediately, clean the build folder and rebuild.
-
